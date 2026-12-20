@@ -50,3 +50,16 @@ Using Eclipse, Java Keytool, `MessageDigest` with SHA-256, and OWASP Dependency-
 
 ## 7. What to Show Future Employers
 I would show future employers my **Practices for Secure Software Report** for Artemis Financial along with the updated `SslServerApplication.java` code. Together, they show that I can configure HTTPS, generate SHA-256 checksums, run vulnerability scans, and explain security choices clearly.
+
+
+
+# CS 320 Portfolio Reflection: Software Testing and Quality Assurance
+
+## 1. How can I ensure that my code, program, or software is functional and secure?
+I validate every input before storing or updating it—checking for `null` values, length limits, regex rules like `!phone.matches("\\d{10}")`, and past dates—and use defensive copying (`new Date(appointmentDate.getTime())`) so outside code cannot alter stored dates later. In JUnit 5, I pair `assertEquals` with `assertThrows` across boundary cases (such as 10 vs. 11 characters and 50 vs. 51 characters) and try to break my own methods rather than only testing happy paths. Running EclEmma to hit over 90%–100% line and branch coverage confirms every `if` statement and exception branch actually runs.
+
+## 2. How do I interpret user needs and incorporate them into a program?
+I turn each customer requirement from Grand Strand Systems into exact rules inside the model classes—for example, locking `contactId` as `private final String contactId`, capping IDs and names at 10 characters, requiring 10-digit phone numbers, and capping addresses at 30 characters. From there, I map unit tests directly to both valid limits and invalid inputs so every requirement is backed by an automated check.
+
+## 3. How do I approach designing software?
+I split each feature (`Contact`, `Task`, and `Appointment`) into two layers: a model class that enforces field validation and a service class that manages in-memory `HashMap` storage for adding, deleting, updating, and blocking duplicate IDs. Pairing each class with its own test file (`ContactTest`, `ContactServiceTest`, etc.) and using `@BeforeEach` setup and small helper methods keeps the code modular, clean, and easy to maintain without building up technical debt.
